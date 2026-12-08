@@ -2,24 +2,320 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <title>My Website</title>
-    <style>
-        body {
-            background-color: #f0f4f8;
-            text-align: center;
-            font-family: sans-serif;
-            padding: 50px;
-        }
-        h1 {
-            color: #234567;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #090e1a;
+    color: white;
+    line-height: 1.8;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: rgba(9,14,26,0.95);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #26354c;
+}
+
+.logo {
+    color: #60a5fa;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #60a5fa;
+}
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 80px 10%;
+    background: radial-gradient(
+        ellipse at 90% 20%,
+        #203e70,
+        transparent 65%
+    );
+}
+
+.subtitle {
+    color: #60a5fa;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+h1 {
+    font-size: clamp(45px, 8vw, 100px);
+    line-height: 1.1;
+    margin: 25px 0;
+}
+
+h1 span {
+    color: #60a5fa;
+}
+
+.hero p {
+    color: #a8b6cc;
+    font-size: 18px;
+}
+
+.button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 14px 28px;
+    background: #2563eb;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.button:hover {
+    background: #60a5fa;
+    transform: translateY(-4px);
+}
+
+section {
+    padding: 80px 10%;
+    scroll-margin-top: 70px;
+}
+
+h2 {
+    font-size: 36px;
+    margin: 12px 0 24px;
+}
+
+.description {
+    color: #a8b6cc;
+    max-width: 700px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+}
+
+.card {
+    background: #141e30;
+    border: 1px solid #26354c;
+    border-radius: 16px;
+    padding: 30px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: #60a5fa;
+    box-shadow: 0 10px 30px #2563eb22;
+}
+
+.emoji {
+    font-size: 36px;
+}
+
+.card h3 {
+    font-size: 24px;
+    margin: 12px 0;
+}
+
+.card p {
+    color: #a8b6cc;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid #26354c;
+    color: #8795aa;
+    font-size: 13px;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.8s, transform 0.8s;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+    nav {
+        padding: 15px 5%;
+    }
+
+    nav a {
+        margin-left: 10px;
+        font-size: 12px;
+    }
+
+    section {
+        padding: 50px 6%;
+    }
+
+    .hero {
+        padding: 60px 6%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
+</style>
 </head>
+
 <body>
-    <h1>私のウェブサイト</h1>
-    <p>慶應義塾大学文学部の学生です。</p>
-    <p>趣味は音楽鑑賞と筋トレです。</p>
-    <p>授業の課題でこのサイトを作成しました。</p>
+
+<nav>
+    <div class="logo">MY PORTFOLIO.</div>
+    <div>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#interests">Interests</a>
+    </div>
+</nav>
+
+<section class="hero" id="home">
+    <div class="subtitle">
+        WELCOME TO MY WEBSITE
+    </div>
+
+    <h1>Hello,<br>
+        I'm a <span>Student.</span>
+    </h1>
+
+    <p>
+        慶應義塾大学 文学部<br>
+        Learning. Exploring. Growing.
+    </p>
+
+    <a href="#about" class="button">
+        Explore More ↓
+    </a>
+</section>
+
+<section id="about">
+    <div class="subtitle">01 / ABOUT</div>
+    <h2>About Me</h2>
+
+    <p class="description">
+        慶應義塾大学文学部に所属しています。
+        大学でさまざまな分野を学びながら、
+        新しい知識や技術に触れることを
+        大切にしています。
+        このウェブサイトは授業の一環として、
+        HTML、CSS、JavaScriptを用いて作成しました。
+    </p>
+</section>
+
+<section id="interests">
+    <div class="subtitle">02 / INTERESTS</div>
+    <h2>My Interests</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="emoji">🎧</div>
+            <h3>Music</h3>
+            <p>
+                音楽鑑賞が趣味です。
+                特にK-POPをよく聴きます。
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🏋️</div>
+            <h3>Fitness</h3>
+            <p>
+                ジムでのトレーニングを通じて、
+                日々の成長を楽しんでいます。
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🌏</div>
+            <h3>Travel</h3>
+            <p>
+                海外旅行や異文化に興味があり、
+                世界のさまざまな場所を
+                訪れてみたいです。
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    © 2026 My Portfolio |
+    Built with GitHub Pages
+</footer>
+
+<script>
+if ("IntersectionObserver" in window &&
+    !window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches) {
+
+    const observer = new IntersectionObserver(
+        entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: 0.1 }
+    );
+
+    document.querySelectorAll(
+        "#about, #interests"
+    ).forEach(section => {
+        section.classList.add("reveal");
+        observer.observe(section);
+    });
+}
+</script>
+
 </body>
 </html>
